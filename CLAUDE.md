@@ -1,6 +1,6 @@
 # Arbeitsregeln Holger Grosser (QM-Dienstleistungen)
 
-Stand: 05.11.2026 · Quelle und Pflegeort: Doc „Arbeitsregeln Holger (CLAUDE.md)“ – https://claude.ai/artifact/C5hGmVeiuReQEgj8HdVpoZ
+Stand: 02.12.2026 · Quelle und Pflegeort: Doc „Arbeitsregeln Holger (CLAUDE.md)“ – https://claude.ai/artifact/C5hGmVeiuReQEgj8HdVpoZ
 Diese Datei ist eine Kopie. Änderungen werden im Doc gemacht und in alle Repos von holgergrosser-hub kopiert.
 
 ## Zweck
@@ -47,6 +47,7 @@ Grundsatz: **so wenig wie möglich, so viel wie nötig.** Jede Regel hier ist ku
 - Keine wöchentlichen Auswertungen oder Berichte vorschlagen oder einrichten.
 - Jede Ausführung ist eine Lernquelle: Am Ende größerer Vorgänge einen kurzen Verbesserungsvorschlag für Ablauf, Skill oder Regel mitliefern – nur wenn es wirklich einen gibt.
 - Das Zertifikat „QM-Dienstleistungen Holger Grosser“ gilt 12 Monate; Verlängerung nur mit erneutem Audit. Zahlungsregel bei der nicht akkreditierten Zertifizierung: erst zertifizieren, dann Rechnung.
+- Jede Verlängerung eines Zertifikats wird am selben Tag im OnlineCert-System eingetragen, solange das System die Zertifikate nicht selbst ausstellt (seit 26.11.2026).
 - Fragt ein Kunde nach einem DAkkS-akkreditierten Zertifizierer, werden TÜV Nord, TÜV Süd und DEKRA genannt.
 
 ## Teil C – Seiten und Tools
@@ -60,6 +61,12 @@ Gilt für qm-guru.de, iso9001.info, onlinecert.info, onlineberater.info, die Aka
 - Design-Regeln gegen Einheitsbrei: keine Farbverläufe als Dekoration, keine Karten in Karten, keine Standard-KI-Schrift, genügend Abstand, Überschriften in richtiger Reihenfolge (H1 → H2 → H3). Die Farbwelt der bestehenden Seiten wird übernommen.
 - Technik-Stand: Seiten liegen als Repos auf GitHub (holgergrosser-hub), Deploy über Netlify, Einblendung unter qm-guru.de über Cloudflare-Worker. WordPress wird nicht mehr angefasst, sondern abgelöst.
 - Alte Adressen werden per 301 weitergeleitet, nie einfach gelöscht.
+- Eine Weiterleitung führt auf die Seite, die dieselbe Frage beantwortet oder das passende Angebot zeigt – nie pauschal auf die Startseite. Jede alte Adresse hat genau eine Regel. Nach dem Eintragen wird die alte Adresse am Deploy-Preview aufgerufen und das Ziel geprüft (Vorfall 13.11.2026).
+- Netlify bringt `dist/` aus dem Build-Cache mit: Der Build räumt `dist/` vorher leer (`rm -rf dist` im Build-Befehl). Eine gelöschte oder verschobene Seite gilt erst als weg, wenn der Deploy-Preview dafür 404 bzw. die 301-Weiterleitung liefert (Vorfall 06.11.2026).
+- Google Apps Script: Vor jeder Änderung werden Projektname und Container (Tabelle) genannt und der Live-Code als Grundlage genommen, nie eine Kopie aus dem Repo. Nutzt ein Skript zum ersten Mal einen Aufruf nach außen, wird vor dem Veröffentlichen eine Testfunktion im Editor ausgeführt: Sie erteilt die Google-Berechtigung und zeigt das Ergebnis im Protokoll (Vorfall 13.11.2026).
+- Texte aus der Wissensbasis (Kundengespräche) werden vor der Veröffentlichung als Seite oder Clip geprüft: kein Kundenname, keine genannte Software und keine Zahlen eines Kunden, kein interner Strategietext, kein Platzhalter „[Name]“. Das QS-Skript der Seite meldet 0 Befunde (Vorfall 13.11.2026).
+- Jeder Link in einem Beitrag nach außen (Clip, Social-Media-Beitrag, Newsletter, Erfolgsstory) trägt Kanal und Kennung: `utm_source` = Kanal, `utm_medium` = Art (z. B. clip), `utm_campaign` = Kennung des Beitrags ohne Bindestrich. Ohne Kennung ist der Beitrag nicht auswertbar (seit 13.11.2026).
+- Je Art von Bestätigung gibt es genau eine Prüfseite: ISO-Zertifikate im OnlineCert-System, alle übrigen Nachweise (Teilnahme, Badge, Werte-Erklärung, freigegebenes Dokument) auf der Prüfseite der Akademie. Neue Bestätigungen werden dort ergänzt; eine weitere Prüfseite wird nicht gebaut. Jede Prüfseite sagt in einem Satz, was QM-Guru bestätigt und was nicht (seit 21.11.2026).
 
 ## Teil D – Kundendokumente
 
@@ -82,3 +89,48 @@ Gilt für jedes neue Tool, jede neue Seite, jede neue Skill und jede Auftragsart
 6. **Prüfen** – Deploy-Preview, Selbsttest, Landingpage-QS (Teil C) bzw. Prüfgate (Teil D).
 7. **Übergabe** – Preview-Link, Prüfliste für Holger, und ein kurzes Übergabeblatt mit vier Zeilen: Stand, getroffene Entscheidungen, nächster Schritt, offene Fragen. Das Übergabeblatt wird in die nächste Sitzung kopiert, wenn die Arbeit dort weitergeht.
 8. **Lernen** – Nach Abschluss eine kurze Retro: Was hat an Regeln, Skill-Beschreibungen oder Ablauf gefehlt? Erkenntnis als prüfbare Regel in die zuständige Skill oder in das Doc (Skill qm-lernzyklus).
+
+**Aufgaben und Vorschläge (seit 07.11.2026):** Alles, was Holger erledigen oder entscheiden soll, und jeder Vorschlag oder Fehler aus einer Sitzung wird als Ticket im Repo `holgergrosser-hub/qm-tickets` angelegt (GitHub Issues), nicht nur im Chat genannt. Aufbau nach TICKET-STANDARD.md: Link · Ziel · Schritte als Checkliste · **Zum Kopieren** (jeder Wert, den Holger eintippen müsste, in einem eigenen Codeblock mit Kopier-Symbol – nie als Fließtext) · Fertig wenn. Labels `typ:`, `bereich:`, bei Bedarf `wartet auf holger`; Meilenstein setzen. Externe Meldungen in anderer Sprache erscheinen zweisprachig (Deutsch zuerst). Ein PR, der ein Ticket erledigt, trägt `Fixes #NR`.
+
+## Teil F – Aussagenregister (freigegebene Werbeaussagen)
+
+Gilt für alle Texte nach außen: Seiten, Clips, Social-Media-Beiträge, Mails, Angebote, Zertifikate. Nur Aussagen aus diesem Register dürfen verwendet werden – in genau dieser oder einer schwächeren Form. Eine Ableitung (Clip aus Kurs, Post aus Seite) darf nie stärker werden als die Quelle. Neue Aussage → erst hier eintragen, mit Beleg, dann verwenden. Der Lernzyklus trägt neue Aussagen nach.
+
+| Nr. | Freigegebene Aussage | Beleg | Nicht erlaubt |
+| --- | --- | --- | --- |
+| A1 | über 100 Google-Bewertungen | Google-Unternehmensprofil, 100 Bewertungen 5,0 Sterne am 08.10.2026 | genaue Zahl, „Testsieger“, Sterne ohne Quelle |
+| A2 | seit 1994 haben alle begleiteten Unternehmen die Zertifizierung im ersten Anlauf bestanden | Kundenliste QM-Dienstleistungen seit 1994 | „garantiert“, „100 % sicher“ für künftige Kunden |
+| A3 | über 1.000 Audits durchgeführt | Auditliste QM-Dienstleistungen | genaue Zahl ohne Nachzählen |
+| A4 | QM-Beratung seit 1994 | Gewerbeanmeldung 1994 | „seit 30 Jahren“ ohne Jahreszahl, „Fertigungsleiter“ |
+| A5 | Zertifizierungspartner von OnlineCert und DNV | Partnervereinbarungen | „DAkkS-akkreditiert“ (DNV ist akkreditiert, aber nicht über die DAkkS) |
+| A6 | eigenes Zertifikat „QM-Dienstleistungen Holger Grosser“, über 90 Kunden verwenden es, Gültigkeit 12 Monate | Zertifikatsregister | „akkreditiert“, „offiziell anerkannt“ |
+| A7 | BAFA-registrierter Berater, BAFA-ID 123889 | BAFA-Registrierung | „BAFA-zertifiziert“, „vom Staat empfohlen“ |
+| A8 | Online-Unterweisungen der QM-Guru Akademie sind kostenlos | Akademie-Seite | „alles kostenlos“ (KI-Trainings und Firmenanpassung sind kostenpflichtig) |
+| A9 | ca. 300 Kunden, Schwerpunkt 1–10 Mitarbeiter | CRM Super Master | genaue Kundenzahl, Kundennamen ohne Freigabe (siehe Referenzen) |
+
+Regeln:
+
+- Zahlen immer als „über …“ oder „ca. …“, nie als Tageswert, der morgen falsch ist.
+- Kundennamen und Erfolgsstorys nur mit schriftlicher Freigabe (Referenzbereich).
+- Nicht akkreditierte Zertifizierung immer als solche benennen.
+- Prüfgate und Landingpage-QS prüfen gegen dieses Register (Nummer A1–A9 im Prüfprotokoll nennen).
+
+## Teil G – Sparregeln (Kosten senken)
+
+Gilt für jede Sitzung, jedes Repo und jede Skill. Die Ergebnisse bleiben gleich gut, aber Suche, Prüfung und Verlauf werden nur so groß wie nötig. Grundlage: Auswertung der Chats von September bis Dezember 2026 (02.12.2026).
+
+1. **Ein Chat, ein Auftrag.** Ist ein Teil fertig (PR gemergt, Entwurf liegt in Gmail), schlägt Claude einen neuen Chat vor und liefert dafür eine Übergabe in höchstens 5 Zeilen. Themenwechsel, z. B. von Robotern zu Drohnen, kommen in einen neuen Chat.
+2. **Erst die Fundstelle, dann die Suche.** Nennt Holger einen Betreff, Link, Kunden-Memory oder ein Repo, sucht Claude nur dort. Fehlt die Fundstelle, fragt Claude einmal kurz nach, statt Gmail, Drive, Kalender, Supabase und alte Chats gleichzeitig zu durchsuchen. Nach einer Kundenrecherche legt Claude den Stand im Kunden-Memory ab, damit dieselbe Suche nicht noch einmal nötig ist.
+3. **Prüftiefe nach Größe der Änderung.** Kleine Änderungen (Text, Link, Zahl, ein Wert) bekommen einen Preview-Link und einen gezielten Check der geänderten Stelle. Die volle QS-Kurzprüfung mit Screenshots für Handy und Desktop gibt es nur bei neuen Seiten, beim ersten Bildschirm, bei Layout-Änderungen oder wenn Holger „volle QS“ schreibt. Prüfgate und Pflicht-QS aus den Teilen C und D bleiben unverändert.
+4. **Große Dateien gezielt lesen.** Bei Code.gs, langen Mitschriften und PDFs liest Claude nur die nötige Stelle (grep oder Seitenbereich), nicht die ganze Datei.
+5. **Extras nur, wenn sie zählen.** Den Auftrag verbessert Claude nur bei Bau- und Kundenaufträgen, nicht bei einfachen Fragen. Ein Optimierungsvorschlag kommt nur, wenn er spürbar Zeit oder Geld spart, und dann höchstens einer.
+6. **Startblock für neue Aufträge** (Holger kopiert ihn in den Chat):
+
+```
+Auftrag: …
+Kunde/Thema: …
+Fundstelle: [Gmail-Betreff / Drive-Link / Repo / Datei]
+Prüftiefe: klein (nur Preview-Link) / groß (volle QS)
+```
+
+7. **Modell nach Aufgabe.** Für einfache Wissensfragen reicht Sonnet. Opus braucht es für Bauvorhaben, Kundendokumente und Auswertungen.
