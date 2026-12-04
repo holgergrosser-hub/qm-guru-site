@@ -1,6 +1,6 @@
 # Arbeitsregeln Holger Grosser (QM-Dienstleistungen)
 
-Stand: 02.12.2026 · Quelle und Pflegeort: Doc „Arbeitsregeln Holger (CLAUDE.md)“ – https://claude.ai/artifact/C5hGmVeiuReQEgj8HdVpoZ
+Stand: 04.12.2026 · Quelle und Pflegeort: Doc „Arbeitsregeln Holger (CLAUDE.md)“ – https://claude.ai/artifact/C5hGmVeiuReQEgj8HdVpoZ
 Diese Datei ist eine Kopie. Änderungen werden im Doc gemacht und in alle Repos von holgergrosser-hub kopiert.
 
 ## Zweck
@@ -81,12 +81,12 @@ Gilt für qm-guru.de, iso9001.info, onlinecert.info, onlineberater.info, die Aka
 
 Gilt für jedes neue Tool, jede neue Seite, jede neue Skill und jede Auftragsart der Werkbank. Reihenfolge ist Pflicht.
 
-1. **Bestand prüfen** – Claude sucht zuerst im Wegweiser, in den Skills und Repos, ob es für den Zweck schon etwas gibt. Ergebnis in einem Satz: „Ergänzen von X“, „Anpassen von Y“ oder „Neu, weil …“. Neu nur mit Begründung.
+1. **Bestand prüfen** – Claude sucht zuerst im Wegweiser, in den Skills und Repos, ob es für den Zweck schon etwas gibt – **dazu gehören die offenen PRs und Branches im Repo**: Arbeitet schon eine andere Sitzung daran, wird dort weitergemacht statt neu gebaut (Vorfall 04.12.2026, Paket 4 doppelt gebaut). Ergebnis in einem Satz: „Ergänzen von X“, „Anpassen von Y“ oder „Neu, weil …“. Neu nur mit Begründung.
 2. **Ausfragen** – Claude stellt Fragen, bis jede Entscheidung getroffen ist: Zweck, Nutzer, Eingaben, Ausgaben, was passiert bei Fehlern, was ist ausdrücklich nicht gewollt. Keine Annahme bleibt unausgesprochen.
 3. **Bauplan** – eine Seite: Ziel in einem Satz, Bausteine, prüfbare Abnahmekriterien, was bewusst weggelassen wird.
 4. **Freigabe** – Holger gibt den Bauplan frei. Vorher wird nichts gebaut.
 5. **Bauen** – nach Teil A: klein, chirurgisch, prüfbar.
-6. **Prüfen** – Deploy-Preview, Selbsttest, Landingpage-QS (Teil C) bzw. Prüfgate (Teil D).
+6. **Prüfen** – Deploy-Preview, Selbsttest, Landingpage-QS (Teil C) bzw. Prüfgate (Teil D). **Automatische Einordnung oder Massen-Eintrag** (KI ordnet Mails, Anfragen, Dokumente zu): erst an einem kleinen Zeitraum laufen lassen, das Ergebnis Zeile für Zeile gegenlesen und die Regel nachschärfen – erst dann alles einlesen (Vorfall 04.12.2026: Serienmails und Kundenfragen als persönlich bzw. als Anfrage gezählt).
 7. **Übergabe** – Preview-Link, Prüfliste für Holger, und ein kurzes Übergabeblatt mit vier Zeilen: Stand, getroffene Entscheidungen, nächster Schritt, offene Fragen. Das Übergabeblatt wird in die nächste Sitzung kopiert, wenn die Arbeit dort weitergeht.
 8. **Lernen** – Nach Abschluss eine kurze Retro: Was hat an Regeln, Skill-Beschreibungen oder Ablauf gefehlt? Erkenntnis als prüfbare Regel in die zuständige Skill oder in das Doc (Skill qm-lernzyklus).
 
