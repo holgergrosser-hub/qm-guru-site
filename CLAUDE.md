@@ -1,6 +1,6 @@
 # Arbeitsregeln Holger Grosser (QM-Dienstleistungen)
 
-Stand: 06.12.2026 · Quelle und Pflegeort: Doc „Arbeitsregeln Holger (CLAUDE.md)“ – https://claude.ai/artifact/C5hGmVeiuReQEgj8HdVpoZ
+Stand: 07.12.2026 · Quelle und Pflegeort: Doc „Arbeitsregeln Holger (CLAUDE.md)“ – https://claude.ai/artifact/C5hGmVeiuReQEgj8HdVpoZ
 Diese Datei ist eine Kopie. Änderungen werden im Doc gemacht und in alle Repos von holgergrosser-hub kopiert.
 
 ## Zweck
@@ -63,6 +63,7 @@ Gilt für qm-guru.de, iso9001.info, onlinecert.info, onlineberater.info, die Aka
 - Alte Adressen werden per 301 weitergeleitet, nie einfach gelöscht.
 - Eine Weiterleitung führt auf die Seite, die dieselbe Frage beantwortet oder das passende Angebot zeigt – nie pauschal auf die Startseite. Jede alte Adresse hat genau eine Regel. Nach dem Eintragen wird die alte Adresse am Deploy-Preview aufgerufen und das Ziel geprüft (Vorfall 13.11.2026).
 - Netlify bringt `dist/` aus dem Build-Cache mit: Der Build räumt `dist/` vorher leer (`rm -rf dist` im Build-Befehl). Eine gelöschte oder verschobene Seite gilt erst als weg, wenn der Deploy-Preview dafür 404 bzw. die 301-Weiterleitung liefert (Vorfall 06.11.2026).
+- Lokale Tests laufen mit den echten HTTP-Headern aus der `netlify.toml`, vor allem der Sicherheitsregel (`Content-Security-Policy`). Lädt eine Seite etwas von einer fremden Adresse (Skript, Daten, Schrift), wird diese Adresse dort gezielt erlaubt und mit derselben Regel getestet – vorher und nachher. Ohne die Header ist ein Test nicht bestanden (Vorfall 07.12.2026: Seiten-Suche im Cockpit lokal grün, live leer).
 - Google Apps Script: Vor jeder Änderung werden Projektname und Container (Tabelle) genannt und der Live-Code als Grundlage genommen, nie eine Kopie aus dem Repo. Nutzt ein Skript zum ersten Mal einen Aufruf nach außen, wird vor dem Veröffentlichen eine Testfunktion im Editor ausgeführt: Sie erteilt die Google-Berechtigung und zeigt das Ergebnis im Protokoll (Vorfall 13.11.2026).
 - Texte aus der Wissensbasis (Kundengespräche) werden vor der Veröffentlichung als Seite oder Clip geprüft: kein Kundenname, keine genannte Software und keine Zahlen eines Kunden, kein interner Strategietext, kein Platzhalter „[Name]“. Das QS-Skript der Seite meldet 0 Befunde (Vorfall 13.11.2026).
 - Jeder Link in einem Beitrag nach außen (Clip, Social-Media-Beitrag, Newsletter, Erfolgsstory) trägt Kanal und Kennung: `utm_source` = Kanal, `utm_medium` = Art (z. B. clip), `utm_campaign` = Kennung des Beitrags ohne Bindestrich. Ohne Kennung ist der Beitrag nicht auswertbar (seit 13.11.2026).
