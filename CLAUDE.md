@@ -1,6 +1,6 @@
 # Arbeitsregeln Holger Grosser (QM-Dienstleistungen)
 
-Stand: 04.12.2026 · Quelle und Pflegeort: Doc „Arbeitsregeln Holger (CLAUDE.md)“ – https://claude.ai/artifact/C5hGmVeiuReQEgj8HdVpoZ
+Stand: 06.12.2026 · Quelle und Pflegeort: Doc „Arbeitsregeln Holger (CLAUDE.md)“ – https://claude.ai/artifact/C5hGmVeiuReQEgj8HdVpoZ
 Diese Datei ist eine Kopie. Änderungen werden im Doc gemacht und in alle Repos von holgergrosser-hub kopiert.
 
 ## Zweck
@@ -107,13 +107,14 @@ Gilt für alle Texte nach außen: Seiten, Clips, Social-Media-Beiträge, Mails, 
 | A7 | BAFA-registrierter Berater, BAFA-ID 123889 | BAFA-Registrierung | „BAFA-zertifiziert“, „vom Staat empfohlen“ |
 | A8 | Online-Unterweisungen der QM-Guru Akademie sind kostenlos | Akademie-Seite | „alles kostenlos“ (KI-Trainings und Firmenanpassung sind kostenpflichtig) |
 | A9 | ca. 300 Kunden, Schwerpunkt 1–10 Mitarbeiter | CRM Super Master | genaue Kundenzahl, Kundennamen ohne Freigabe (siehe Referenzen) |
+| A10 | Beratung und Zertifizierungsaudit macht nie dieselbe Person: Die Dokumentation erstellt der Berater, das Audit führt ein anderer Auditor durch. | Freigabe Holger 06.12.2026 (Express) | „unabhängige Zertifizierungsstelle“, „akkreditiert“ |
 
 Regeln:
 
 - Zahlen immer als „über …“ oder „ca. …“, nie als Tageswert, der morgen falsch ist.
 - Kundennamen und Erfolgsstorys nur mit schriftlicher Freigabe (Referenzbereich).
 - Nicht akkreditierte Zertifizierung immer als solche benennen.
-- Prüfgate und Landingpage-QS prüfen gegen dieses Register (Nummer A1–A9 im Prüfprotokoll nennen).
+- Prüfgate und Landingpage-QS prüfen gegen dieses Register (Nummer A1–A10 im Prüfprotokoll nennen).
 
 ## Teil G – Sparregeln (Kosten senken)
 
