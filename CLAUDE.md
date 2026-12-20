@@ -1,6 +1,6 @@
 # Arbeitsregeln Holger Grosser (QM-Dienstleistungen)
 
-Stand: 07.12.2026 · Quelle und Pflegeort: Doc „Arbeitsregeln Holger (CLAUDE.md)“ – https://claude.ai/artifact/C5hGmVeiuReQEgj8HdVpoZ
+Stand: 20.12.2026 · Quelle und Pflegeort: Doc „Arbeitsregeln Holger (CLAUDE.md)“ – https://claude.ai/artifact/C5hGmVeiuReQEgj8HdVpoZ
 Diese Datei ist eine Kopie. Änderungen werden im Doc gemacht und in alle Repos von holgergrosser-hub kopiert.
 
 ## Zweck
@@ -87,7 +87,7 @@ Gilt für jedes neue Tool, jede neue Seite, jede neue Skill und jede Auftragsart
 3. **Bauplan** – eine Seite: Ziel in einem Satz, Bausteine, prüfbare Abnahmekriterien, was bewusst weggelassen wird.
 4. **Freigabe** – Holger gibt den Bauplan frei. Vorher wird nichts gebaut.
 5. **Bauen** – nach Teil A: klein, chirurgisch, prüfbar.
-6. **Prüfen** – Deploy-Preview, Selbsttest, Landingpage-QS (Teil C) bzw. Prüfgate (Teil D). **Automatische Einordnung oder Massen-Eintrag** (KI ordnet Mails, Anfragen, Dokumente zu): erst an einem kleinen Zeitraum laufen lassen, das Ergebnis Zeile für Zeile gegenlesen und die Regel nachschärfen – erst dann alles einlesen (Vorfall 04.12.2026: Serienmails und Kundenfragen als persönlich bzw. als Anfrage gezählt). **Datenbank-Änderungen:** Vor jeder Datenbank-Änderung in Supabase kündigt Claude die Rückfrage im Chat an, damit Holger sie sofort bestätigt. Sonst läuft die Frage ohne Antwort ab, und die Änderung fehlt (Vorfall 06.12.2026, Mail-Verlauf Paket 3).
+6. **Prüfen** – Deploy-Preview, Selbsttest, Landingpage-QS (Teil C) bzw. Prüfgate (Teil D). **Automatische Einordnung oder Massen-Eintrag** (KI ordnet Mails, Anfragen, Dokumente zu): erst an einem kleinen Zeitraum laufen lassen, das Ergebnis Zeile für Zeile gegenlesen und die Regel nachschärfen – erst dann alles einlesen (Vorfall 04.12.2026: Serienmails und Kundenfragen als persönlich bzw. als Anfrage gezählt). **Datenbank-Änderungen:** Vor jeder Datenbank-Änderung in Supabase kündigt Claude die Rückfrage im Chat an, damit Holger sie sofort bestätigt. Sonst läuft die Frage ohne Antwort ab, und die Änderung fehlt (Vorfall 06.12.2026, Mail-Verlauf Paket 3). **Migration ins Repo:** Jede Migration, die live in Supabase angewendet wird, kommt im selben Zug als Datei nach `supabase/migrations/` ins Repo – mit Zeitstempel hinter der letzten vorhandenen Migration, damit die Reihenfolge stimmt. Live und Repo müssen gleich sein (Vorfall 19.12.2026: fünf Änderungen aus Reaktivierung Paket 1 nur live, in Paket 2 nachgetragen).
 7. **Übergabe** – Preview-Link, Prüfliste für Holger, und ein kurzes Übergabeblatt mit vier Zeilen: Stand, getroffene Entscheidungen, nächster Schritt, offene Fragen. Das Übergabeblatt wird in die nächste Sitzung kopiert, wenn die Arbeit dort weitergeht.
 8. **Lernen** – Nach Abschluss eine kurze Retro: Was hat an Regeln, Skill-Beschreibungen oder Ablauf gefehlt? Erkenntnis als prüfbare Regel in die zuständige Skill oder in das Doc (Skill qm-lernzyklus).
 
