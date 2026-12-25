@@ -1,6 +1,6 @@
 # Arbeitsregeln Holger Grosser (QM-Dienstleistungen)
 
-Stand: 24.12.2026 · Quelle und Pflegeort: Doc „Arbeitsregeln Holger (CLAUDE.md)“ – https://claude.ai/artifact/C5hGmVeiuReQEgj8HdVpoZ
+Stand: 25.12.2026 · Quelle und Pflegeort: Doc „Arbeitsregeln Holger (CLAUDE.md)“ – https://claude.ai/artifact/C5hGmVeiuReQEgj8HdVpoZ
 Diese Datei ist eine Kopie. Änderungen werden im Doc gemacht und in alle Repos von holgergrosser-hub kopiert.
 
 ## Zweck
@@ -56,7 +56,7 @@ Gilt für qm-guru.de, iso9001.info, onlinecert.info, onlineberater.info, die Aka
 
 - Jede Änderung geht zuerst auf einen **Deploy-Preview**. Die Antwort enthält den Preview-Link und eine Liste, was Holger selbst prüfen soll. Nichts geht ungeprüft live.
 - Geänderte Seiten werden vor der Übergabe selbst getestet: Seite öffnen, Formulare ausfüllen, Links klicken, auf dem Handy prüfen.
-- **Landingpage-QS ist Pflicht**: 12-Punkte-Kurzprüfung am Deploy-Preview mit Prüfprotokoll. Bei neuen Landing Pages oder Umbau des ersten Bildschirms die volle A–I-Prüfung (Skill landingpage-qs).
+- **Landingpage-QS ist Pflicht**: 12-Punkte-Kurzprüfung am Deploy-Preview mit Prüfprotokoll. Bei neuen Landing Pages oder Umbau des ersten Bildschirms die volle A–I-Prüfung (Skill landingpage-qs). Zusätzlich ist bei neuen Landing Pages und bei Überarbeitungen die Bauhaus-Prüfung Pflicht (Ablauf und Kriterien: Skill landingpage-qs; seit 25.12.2026).
 - Google-Bewertungen werden auf allen Seiten von QM-Guru und iso9001.info als **„über 100 Google-Bewertungen“** geschrieben – nie mit genauer Zahl.
 - Design-Regeln gegen Einheitsbrei: keine Farbverläufe als Dekoration, keine Karten in Karten, keine Standard-KI-Schrift, genügend Abstand, Überschriften in richtiger Reihenfolge (H1 → H2 → H3). Die Farbwelt der bestehenden Seiten wird übernommen.
 - Technik-Stand: Seiten liegen als Repos auf GitHub (holgergrosser-hub), Deploy über Netlify, Einblendung unter qm-guru.de über Cloudflare-Worker. WordPress wird nicht mehr angefasst, sondern abgelöst.
