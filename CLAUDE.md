@@ -1,6 +1,6 @@
 # Arbeitsregeln Holger Grosser (QM-Dienstleistungen)
 
-Stand: 20.12.2026 · Quelle und Pflegeort: Doc „Arbeitsregeln Holger (CLAUDE.md)“ – https://claude.ai/artifact/C5hGmVeiuReQEgj8HdVpoZ
+Stand: 24.12.2026 · Quelle und Pflegeort: Doc „Arbeitsregeln Holger (CLAUDE.md)“ – https://claude.ai/artifact/C5hGmVeiuReQEgj8HdVpoZ
 Diese Datei ist eine Kopie. Änderungen werden im Doc gemacht und in alle Repos von holgergrosser-hub kopiert.
 
 ## Zweck
@@ -104,7 +104,7 @@ Gilt für alle Texte nach außen: Seiten, Clips, Social-Media-Beiträge, Mails, 
 | A3 | über 1.000 Audits durchgeführt | Auditliste QM-Dienstleistungen | genaue Zahl ohne Nachzählen |
 | A4 | QM-Beratung seit 1994 | Gewerbeanmeldung 1994 | „seit 30 Jahren“ ohne Jahreszahl, „Fertigungsleiter“ |
 | A5 | Zertifizierungspartner von OnlineCert und DNV | Partnervereinbarungen | „DAkkS-akkreditiert“ (DNV ist akkreditiert, aber nicht über die DAkkS) |
-| A6 | eigenes Zertifikat „QM-Dienstleistungen Holger Grosser“, über 90 Kunden verwenden es, Gültigkeit 12 Monate | Zertifikatsregister | „akkreditiert“, „offiziell anerkannt“ |
+| A6 | eigenes Zertifikat „QM-Dienstleistungen Holger Grosser“, über 100 Zertifikate ausgestellt, über 90 Kunden verwenden es, Gültigkeit 12 Monate | Zertifikatsregister, gezählt am 24.12.2026 | „akkreditiert“, „offiziell anerkannt“ |
 | A7 | BAFA-registrierter Berater, BAFA-ID 123889 | BAFA-Registrierung | „BAFA-zertifiziert“, „vom Staat empfohlen“ |
 | A8 | Online-Unterweisungen der QM-Guru Akademie sind kostenlos | Akademie-Seite | „alles kostenlos“ (KI-Trainings und Firmenanpassung sind kostenpflichtig) |
 | A9 | ca. 300 Kunden, Schwerpunkt 1–10 Mitarbeiter | CRM Super Master | genaue Kundenzahl, Kundennamen ohne Freigabe (siehe Referenzen) |
