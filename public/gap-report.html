@@ -1431,7 +1431,7 @@ async function generateReport() {
   const prompt = buildPrompt(auditData, kb);
 
   try {
-    const response = await fetch('/.netlify/functions/claude-proxy', {
+    const response = await fetch('/api/ki', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

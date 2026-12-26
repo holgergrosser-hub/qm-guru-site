@@ -4,11 +4,36 @@
 // Unterstützt Streaming (SSE) für Chat & Gap-Report
 // =============================================
 
-const CORS_HEADERS: Record<string, string> = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
-};
+// Schutz (Sicherheit Paket 1, 26.12.2026): nur Aufrufe von den eigenen Seiten, feste Obergrenzen für
+// Textmenge und Antwortlänge, höchstens 10 Anfragen je Minute und Anschluss (config am Dateiende).
+// Keine CORS-Freigabe: Die Seiten rufen die Funktion auf derselben Adresse auf.
+const CORS_HEADERS: Record<string, string> = {};
+
+const MAX_ZEICHEN = 150000; // größter echter Aufruf: Gap-Report mit angehängten Dokumenten
+const MAX_NACHRICHTEN = 12; // so viele schickt der Chat höchstens mit
+const MAX_ANTWORT = 8000;
+
+function eigeneSeite(req: Request): boolean {
+  const origin = req.headers.get("origin");
+  if (!origin) return false;
+  try {
+    return new URL(origin).host === new URL(req.url).host;
+  } catch {
+    return false;
+  }
+}
+
+function eingabeOk(body: any): boolean {
+  const m = body?.messages;
+  if (!Array.isArray(m) || m.length < 1 || m.length > MAX_NACHRICHTEN) return false;
+  if (body.system !== undefined && typeof body.system !== "string") return false;
+  let zeichen = (body.system || "").length;
+  for (const n of m) {
+    if ((n?.role !== "user" && n?.role !== "assistant") || typeof n?.content !== "string") return false;
+    zeichen += n.content.length;
+  }
+  return zeichen <= MAX_ZEICHEN;
+}
 
 function getEnv(name: string): string | undefined {
   return (globalThis as any)?.Netlify?.env?.get?.(name) ?? (process as any)?.env?.[name];
@@ -55,12 +80,15 @@ async function logQaToWebhook(question: string, answer: string) {
 }
 
 export default async (req: Request) => {
-  if (req.method === "OPTIONS") {
-    return new Response("", { status: 200, headers: CORS_HEADERS });
-  }
-
   if (req.method !== "POST") {
     return new Response("Method Not Allowed", { status: 405, headers: CORS_HEADERS });
+  }
+
+  if (!eigeneSeite(req)) {
+    return new Response(JSON.stringify({ error: "Kein Zugriff." }), {
+      status: 403,
+      headers: { "Content-Type": "application/json" },
+    });
   }
 
   const apiKey = getEnv("ANTHROPIC_API_KEY");
@@ -92,9 +120,16 @@ export default async (req: Request) => {
     });
   }
 
+  if (!eingabeOk(body)) {
+    return new Response(JSON.stringify({ error: "Anfrage ungültig oder zu lang." }), {
+      status: 400,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
   const payload = {
     model: "claude-sonnet-4-20250514",
-    max_tokens: Math.min(body?.max_tokens || 1500, 8000),
+    max_tokens: Math.min(Math.max(Number(body?.max_tokens) || 1500, 1), MAX_ANTWORT),
     stream: body?.stream === true,
     system: body?.system || "",
     messages: body?.messages || [],
@@ -248,4 +283,10 @@ export default async (req: Request) => {
       },
     });
   }
+};
+
+// Netlify zählt je Anschluss (IP). Der Pfad ist nötig, damit die Bremse greift.
+export const config = {
+  path: "/api/ki",
+  rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ["ip", "domain"] },
 };
